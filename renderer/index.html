@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>CSV Menu Tool</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Menu Scraper & Matcher</h1>
+
+  <!-- Step 1 -->
+  <section>
+    <h2>Step 1: Scrape Menus</h2>
+    <label>Doordash URL: <input type="text" id="url-doordash"></label>
+    <label>Forkable URL: <input type="text" id="url-forkable"></label>
+    <label>Ezcater URL: <input type="text" id="url-ezcater"></label>
+    <button id="scrape" type="button">Scrape Menus</button>
+    <button id="open-allplatforms" type="button">Open all_platforms.csv</button>
+    <pre id="scrape-output"></pre>
+  </section>
+
+  <!-- 验证提示区（Step 1 用） -->
+  <section id="verify-section" style="display:none;">
+    <h3>Please complete the verification process or redirect to correct website</h3>
+    <button id="continue-btn" type="button">Verification completed, Continue to capture</button>
+  </section>
+
+  <!-- Step 2 -->
+  <section>
+    <h2>Step 2: Price match</h2>
+
+    <label for="partner">Partner CSV:</label>
+    <input type="file" id="partner" accept=".csv" />
+    <span id="upload-status" style="color: red; display: none; margin-left: 3px;">
+      Uploaded successfully
+    </span>
+
+    <!-- 佣金输入和 Run Match 同一行 -->
+    <div style="margin-top: 10px; display: flex; align-items: center; gap: 10px;">
+      <label for="commission" style="white-space: nowrap;">Commission rate (e.g., 0.25):</label>
+      <input type="number" id="commission" step="0.01" min="0" max="1" value="0" style="width: 60px;">
+      <button id="run" type="button">Run Match</button>
+    </div>
+
+    <div style="margin-top: 0.5rem;">
+      <!-- 只保留 matched_prices.csv -->
+      <button id="open-matched" type="button">Open matched_prices.csv</button>
+    </div>
+
+    <pre id="output"></pre>
+  </section>
+
+  <script src="./renderer.js"></script>
+</body>
+</html>
