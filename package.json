@@ -1,6 +1,8 @@
 {
   "name": "menu-tool",
   "version": "1.0.0",
+  "description": "A cross-platform menu tool built with Electron",
+  "author": "liyijun",
   "main": "main.js",
   "scripts": {
     "dev": "electron .",
@@ -29,5 +31,9 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true
     }
+  },
+  "devDependencies": {
+    "electron": "^32.0.0",
+    "electron-builder": "^26.0.12"
   }
 }
