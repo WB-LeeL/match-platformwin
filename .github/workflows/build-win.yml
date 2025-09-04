@@ -1,9 +1,9 @@
-name: Build Windows EXE
+name: Build and Release Windows EXE
 
 on:
   push:
     branches:
-      - main   # 你要触发构建的分支，比如 main 或 master
+      - main   # 推送到 main 分支时触发
   workflow_dispatch: # 允许手动触发
 
 jobs:
@@ -25,8 +25,15 @@ jobs:
       - name: 打包 Windows 安装包
         run: npx electron-builder --win nsis --x64
 
-      - name: 上传构建产物
+      - name: 上传构建产物到 Actions
         uses: actions/upload-artifact@v4
         with:
           name: windows-build
           path: dist/*.exe
+
+      - name: 发布到 GitHub Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: dist/*.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
