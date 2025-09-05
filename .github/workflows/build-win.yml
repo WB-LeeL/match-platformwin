@@ -11,6 +11,7 @@ jobs:
     runs-on: windows-latest
     env:
       ELECTRON_MIRROR: https://npmmirror.com/mirrors/electron/
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # 关键：让 electron-builder 用内置 Token 发布
 
     steps:
       - name: 检出代码
